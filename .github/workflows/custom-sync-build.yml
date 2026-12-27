@@ -151,7 +151,7 @@ jobs:
           推送完成后，可在 Actions 页面手动运行 **Custom Sync & Build**（或等待下一次定时检查自动触发打包）。
           EOF
               )
-              gh issue create --title "$ISSUE_TITLE" --body "$BODY"
+              gh issue create --title "$ISSUE_TITLE" --body "$BODY" || true
             else
               echo "Conflict issue #${EXISTING} already exists; skipping duplicate issue."
             fi
@@ -179,7 +179,7 @@ jobs:
         uses: actions/setup-java@v5
         with:
           distribution: "zulu"
-          java-version: "17"
+          java-version: "21"
           cache: "gradle"
           cache-dependency-path: |
             android/*.gradle*
@@ -266,6 +266,9 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
+
+      - name: Install unzip
+        run: choco install unzip -y
 
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
